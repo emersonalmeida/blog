@@ -22,6 +22,7 @@ Blog pessoal de **Emerson Almeida** sobre design, tecnologia, dados e IA.
 | `categorias.md`, `tags.md` | Índices gerados a partir do front matter dos posts |
 | `404.md` | Página de erro do GitHub Pages |
 | `scripts/` | Atalhos de build/validação local |
+| `docs/` | Notas internas de pesquisa e processo (não publicadas) |
 
 ## Rodar localmente
 
@@ -103,6 +104,25 @@ O blog usa o processo ponta a ponta documentado no monorepo do lab. Em resumo:
 - Links internos com `relative_url` quando forem para o próprio site.
 - Tabelas e blocos de código são bem-vindos; mantenha o texto legível no mobile.
 - Datas em pt-BR no texto; no front matter, ISO 8601 com fuso de Brasília (`-0300`).
+
+### Série “Anatomia das Fontes”
+
+Série sobre o que cada fonte de dados permite afirmar — e o que ela esconde. Índice em `/anatomia-das-fontes/`.
+
+| Post | Pergunta |
+|---|---|
+| `/suggest/` | O que se digita antes da busca? |
+| `/trends/` | O interesse relativo subiu, caiu ou mudou de escala? |
+| `/serp/` | O que um motor decidiu mostrar? |
+| `/youtube/` | O que a atenção em vídeo revela? |
+| `/app-stores/` | O que a voz do usuário em quatro lojas permite comparar? |
+| `/github/` | O que “adoção” significa quando stars não são uso? |
+| `/comunidades/` | O que uma comunidade fala — e o que nunca fala? |
+| `/noticias/` | Onde termina o evento e começa o enquadramento? |
+| `/academico/` | O que o metadado cobre e o texto completo esconde? |
+| `/conhecimento/` | Quando a enciclopédia é contexto e quando vira muleta? |
+
+Os bastidores da pesquisa estão em [`docs/pesquisa-local-fontes.md`](docs/pesquisa-local-fontes.md).
 
 ## Limitações conhecidas
 

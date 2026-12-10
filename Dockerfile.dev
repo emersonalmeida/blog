@@ -1,0 +1,13 @@
+FROM jekyll/jekyll:4
+
+# O repo tem um Gemfile voltado ao GitHub Pages; no container usamos as gems
+# instaladas na imagem para não depender do `github-pages` (que conflita com
+# o Sass embutido). O build local é uma aproximação do build do Pages.
+ENV JEKYLL_NO_BUNDLER_REQUIRE=true
+
+RUN gem install --no-document \
+    minima \
+    jekyll-feed \
+    jekyll-sitemap \
+    jekyll-seo-tag \
+    jekyll-paginate

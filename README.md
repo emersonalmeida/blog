@@ -1,0 +1,123 @@
+# ea/blog
+
+Blog pessoal de **Emerson Almeida** sobre design, tecnologia, dados e IA.
+
+- **Site**: <https://emersonalmeida.github.io/blog/>
+- **Stack**: Jekyll 3.10 + tema Minima, publicado no GitHub Pages
+- **Idioma**: pt-BR
+- **Repositório**: <https://github.com/emersonalmeida/blog>
+
+## Estrutura
+
+| Caminho | O que é |
+|---|---|
+| `_config.yml` | Configuração do Jekyll (URL, `baseurl`, tema, plugins, paginação) |
+| `_posts/` | Posts, um arquivo por texto, nome `AAAA-MM-DD-slug.md` |
+| `_layouts/default.html` | Layout base (head, SEO, feed, header/footer do Minima) |
+| `_includes/google-analytics.html` | GA4, carregado apenas em produção |
+| `assets/main.scss` | Customizações sobre o Minima; compila para `/assets/main.css` |
+| `assets/img/` | Favicons e imagens do site |
+| `index.md` | Home (`layout: home`) |
+| `sobre.md`, `contato.md` | Páginas fixas |
+| `categorias.md`, `tags.md` | Índices gerados a partir do front matter dos posts |
+| `404.md` | Página de erro do GitHub Pages |
+| `scripts/` | Atalhos de build/validação local |
+
+## Rodar localmente
+
+### Opção A — Bundler (recomendado)
+
+Requisitos: Ruby 3.x e Bundler.
+
+```bash
+bundle install
+bundle exec jekyll serve --livereload
+```
+
+Abra <http://127.0.0.1:4000/blog/>. O `baseurl: /blog` é aplicado também no preview local.
+
+### Opção B — Docker (sem instalar Ruby)
+
+```bash
+./scripts/serve.sh
+```
+
+O script usa a imagem `jekyll/jekyll:4` e monta o diretório atual em `/srv/jekyll`. Requer Docker.
+
+### Build de produção
+
+```bash
+JEKYLL_ENV=production bundle exec jekyll build
+```
+
+O resultado fica em `_site/` (não versionado). Em produção, o GitHub Pages roda o build com `JEKYLL_ENV=production`, então o GA4 é incluído.
+
+## Publicar
+
+1. Rode a validação local (abaixo).
+2. Revise o diff: `git status -sb` e `git diff`.
+3. Faça commits pequenos, por caminho explícito.
+4. **O push é feito pelo proprietário do repositório.** O GitHub Pages publica a partir da branch `main`.
+5. Confira o site e o `feed.xml` depois do build do Pages.
+
+> Política do lab: agentes não fazem `git push` nem `gh pr` sem confirmação explícita do Emerson na sessão.
+
+## Validar
+
+```bash
+./scripts/check.sh
+```
+
+O script roda o build em Docker e verifica os arquivos gerados (`index.html`, `feed.xml`, `sitemap.xml`, `404.html`) e links internos óbvios. Se você usa Bundler, rode `bundle exec jekyll build` e inspecione `_site/`.
+
+Checklist manual mínimo:
+
+- [ ] `bundle exec jekyll build` sem erro (ou `./scripts/check.sh`).
+- [ ] Home lista os posts, com título, data e resumo.
+- [ ] `/blog/categorias/` e `/blog/tags/` listam os termos (sem Liquid cru na página).
+- [ ] Posts têm **um único `<h1>`** (o título vem do front matter; não repita `# Título` no corpo).
+- [ ] `feed.xml`, `sitemap.xml` e `robots.txt` respondem 200.
+- [ ] Favicon resolve (`/assets/img/favicon.svg` e `.ico`).
+- [ ] Nenhum segredo, token, `.env` ou dado pessoal no diff.
+
+## Fluxo editorial
+
+O blog usa o processo ponta a ponta documentado no monorepo do lab. Em resumo:
+
+1. **Tese** — qual argumento o post defende? Sem tese, não começa.
+2. **Escopo** — menos é mais: um recorte, não uma enciclopédia.
+3. **Coleta** — fontes primárias e secundárias, com data de consulta.
+4. **Validação** — cruzar dados, separar fato de hipótese e declarar lacunas.
+5. **Narrativa** — aprovar o fio condutor antes de produzir o texto final.
+6. **Produção** — escrever com voz própria, exemplos e conexão com o trabalho atual.
+7. **Referências** — toda afirmação factual relevante tem fonte.
+8. **Publicação** — revisão humana, commit, build e verificação no site.
+
+### Convenções de post
+
+- Nome do arquivo: `AAAA-MM-DD-slug.md`.
+- Front matter mínimo: `layout: post`, `title`, `date`, `categories`, `tags`, `description`, `permalink`.
+- `author` deve refletir a autoria real (ex.: `"Orca (pesquisa), Emerson (revisão)"`).
+- **Não** repita o título como `# H1` no corpo: o layout já renderiza o título.
+- Use `##` e `###` para a hierarquia interna.
+- Links internos com `relative_url` quando forem para o próprio site.
+- Tabelas e blocos de código são bem-vindos; mantenha o texto legível no mobile.
+- Datas em pt-BR no texto; no front matter, ISO 8601 com fuso de Brasília (`-0300`).
+
+## Limitações conhecidas
+
+- O build oficial é o do GitHub Pages; a versão local pode variar se o `Gemfile.lock` não estiver commitado.
+- Não há CI próprio: a validação é local e manual.
+- O tema Minima fornece `header.html` e `footer.html`; este repositório só sobrescreve o `default.html`.
+- A paginação (`jekyll-paginate`) está configurada, mas só aparece quando houver mais de 10 posts.
+- O GA4 não roda em preview local (`JEKYLL_ENV` diferente de `production`).
+
+## Segurança
+
+- Nunca commite `.env`, chaves, tokens ou dados pessoais.
+- O ID do GA4 é público por natureza, mas não é uma credencial.
+- O arquivo `.directory` (metadado do gerenciador de arquivos) é ignorado pelo git.
+
+## Licença
+
+Conteúdo © Emerson Almeida. Código do site disponível no repositório; não há licença explícita até o momento.

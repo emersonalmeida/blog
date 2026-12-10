@@ -25,12 +25,12 @@ O **Hacker News** responde sobre recepção técnica: o tema está sendo amplifi
 
 A coleta do Reddit é organizada em ações:
 
-| Ação | Parâmetros | Observação |
-|---|---|---|
-| `posts` | `query`, `subreddit` (default `all`), `sort`, `limit` | busca textual ou por comunidade |
-| `comments` | `postId`, `subreddit`, `limit` | comentários de um post |
-| `subreddits` | `query`, `limit` | fase B |
-| `user-about` | `username` | só com OAuth |
+| Ação | Parâmetros |
+|---|---|
+| `posts` | `query`, `subreddit` (default `all`), `sort`, `limit` |
+| `comments` | `postId`, `subreddit`, `limit` |
+| `subreddits` | `query`, `limit` (fase B) |
+| `user-about` | `username` (só com OAuth) |
 
 O `sort` aceita `hot`, `new`, `top` e `relevance`. A camada L3 usa `old.reddit.com` com sufixo `.json` e `search.json`; a L4 usa `praw` com OAuth. A diferença não é cosmética: **OAuth sustenta cerca de 100 requisições por minuto; sem OAuth, um IP de datacenter recebe 403.** O mesmo rótulo "reddit" descreve dois contratos com modos de falha distintos.
 
@@ -38,7 +38,7 @@ No cliente do DataReview, os padrões são ordenação `top`, 10 posts e 20 come
 
 O Hacker News não tem OAuth no nosso contrato. A coleta usa três endpoints públicos da Algolia: `search`, `search_by_date` e `items/{storyId}` para comentários, todos em `hn.algolia.com/api/v1`. Os parâmetros são `query`, `sort` (`relevance` ou `date`), `limit` (1–100) e `storyId`; `tags` é fixo em `story`. A spec da fonte registra default 20; o catálogo do laboratório, 25 — divergência documentada.
 
-A ordenação é hipótese de pesquisa, não detalhe de interface. `top` no Reddit tende a capturar o que a comunidade já digeriu; `new`, o que ainda não foi votado; `relevance`, o eixo textual; `comments`, o volume de conversa. No HN, `date` serve para pulso temporal e `relevance` para recuperação histórica. Trocar o sort sem registrar é trocar a pergunta sem avisar.
+A ordenação é hipótese de pesquisa, não detalhe de interface. `top` no Reddit tende a capturar o que a comunidade já digeriu; `new`, o que ainda não foi votado; `relevance`, o eixo textual; `comments`, o volume de conversa. No HN, `date` serve para pulso e `relevance` para histórico. Trocar o sort sem registrar é trocar a pergunta sem avisar.
 
 A camada de consenso do Multifonte preserva a ocorrência por eixo quando a mesma entidade aparece em recortes diferentes e pode exibir "consenso ×N": repetição entre eixos costuma ser mérito; dentro do mesmo recorte, ruído. Para Reddit e HN, porém, a tabela de chaves de entidade não define uma chave própria — **lacuna conhecida**, especialmente para crossposts e reposts.
 
@@ -92,25 +92,25 @@ As análises determinísticas separam cálculo de interpretação.
 - A recepção no HN antecipa atenção em ferramentas de desenvolvedor, não receita.
 - Duas comunidades que levantam a mesma objeção produzem evidência mais forte que uma. É triangulação, não prova.
 
-**Lacuna:** os documentos não trazem medida de representatividade da amostra. Não sabemos que fração da comunidade leu, votou ou comentou. O índice composto de atenção descrito no material de estratégia é explicitamente uma simulação com pesos não validados.
+**Lacuna:** os documentos não trazem medida de representatividade da amostra. Não sabemos que fração da comunidade leu, votou ou comentou. O índice composto de atenção é explicitamente uma simulação com pesos não validados.
 
 As análises de IA — `community-narrative`, `pain-point-clustering` e `competitor-mentions` no Reddit; `hn-launch-reception`, `hn-tech-objections` e `hn-competitive-mentions` no HN — produzem síntese, e síntese é hipótese com boa redação. Toda saída precisa voltar ao comentário original antes de virar afirmação.
 
 ## Limites, viés e falhas
 
-**JSON público não é API.** O caminho `.json` do Reddit e a API pública da Algolia não têm SLA contratual. Podem mudar, bloquear ou atrasar sem aviso. O HN via Algolia é índice de terceiro, com lag de indexação na ordem de minutos.
+**JSON público não é API.** O `.json` do Reddit e a API pública da Algolia não têm SLA. Podem mudar, bloquear ou atrasar sem aviso. O HN via Algolia é índice de terceiro, com lag de indexação na ordem de minutos.
 
 **Rate limit e bloqueio.** Reddit sem OAuth em IP de datacenter tende a 403; com OAuth, o teto documentado é cerca de 100 requisições por minuto. O contrato do DataReview prevê tratamento de erros de bloqueio sinalizando possível credencial. HN não exige chave, mas `limit` é 1–100 por requisição; parâmetros adicionais da Algolia não estão no nosso contrato.
 
 **A busca encontra palavra, não tema.** Discussão com sinônimo, gíria ou outra língua fica fora da query — e o silêncio não aparece como erro.
 
-**Viés de comunidade.** Autosseleção, idioma e horário de publicação afetam quem vê e quem vota. Não é ruído aleatório; é filtro sistemático.
+**Viés de comunidade.** Autosseleção, idioma e horário de publicação afetam quem vê e quem vota. É filtro sistemático, não ruído aleatório.
 
 **Moderação apaga evidência.** Post removido, comentário `[deleted]` e thread fechada alteram o resultado entre duas coletas no mesmo dia. A ausência precisa ser registrada, não lida como ausência de opinião.
 
-**Duplicatas inflam consenso.** Crosspost no Reddit e repost de URL no HN fazem a mesma evidência aparecer várias vezes. Sem deduplicar por entidade, repetição vira coro — e a chave de entidade para essas fontes ainda não está definida.
+**Duplicatas inflam consenso.** Crosspost no Reddit e repost de URL no HN repetem a mesma evidência. Sem deduplicar por entidade, repetição vira coro — e a chave de entidade para essas fontes ainda não está definida.
 
-**Score acumula com o tempo.** Um post antigo teve mais tempo de receber votos que um de ontem. Comparar scores sem janela é comparar exposição, não reação. E o topo é o mais lido, não o mais informativo.
+**Score acumula com o tempo.** Um post antigo teve mais tempo de receber votos que um de ontem. Comparar scores sem janela é comparar exposição, não reação.
 
 ## Checklist para usar comunidades numa pesquisa
 
@@ -125,12 +125,12 @@ As análises de IA — `community-narrative`, `pain-point-clustering` e `competi
 
 ## Método e fontes
 
-Este post usa `obsidian/projetos/unidata/reddit.md` e `hackernews.md` (ações, sorts, camadas, schema, análises); os stubs de 2026-08-25 das duas fontes, sem detalhe operacional; `multifonte-duplicatas-e-consenso-2026-10-04.md` (overlap, dedup, consenso); `potencial-maximo-por-fonte.md`, seções `reddit` e `hackernews`; e `docker/md/analises-possibilidades-estrategias-fontes-datareview-unidata.md` — §4.5, §5, §6 e o bloco Public Attention & Narrative Intelligence.
+Este post usa `reddit.md` e `hackernews.md` (ações, sorts, camadas, schema, análises); os stubs de 2026-08-25 das duas fontes, sem detalhe operacional; `multifonte-duplicatas-e-consenso-2026-10-04.md` (overlap, dedup, consenso); `potencial-maximo-por-fonte.md`, seções `reddit` e `hackernews`; e `docker/md/analises-possibilidades-estrategias-fontes-datareview-unidata.md` — §4.5, §5, §6 e o bloco Public Attention & Narrative Intelligence.
 
-A data de referência é **10/12/2026**. Parâmetros e fórmulas vêm da documentação local e do código citado nela, não de coleta executada agora.
+A data de referência é **10/12/2026**. Parâmetros e fórmulas vêm da documentação local, não de coleta executada agora.
 
 ## Limitações deste post e conclusão
 
-Não executei coleta nesta rodada. Não medi rate limit, latência nem taxa de bloqueio; não confirmei se as rotas atuais correspondem à spec. Os limites são os documentados, e a divergência entre 20 e 25 no HN é o tipo de detalhe que uma execução real resolveria. Não há aqui contagem de upvotes como evidência, porque não houve coleta que a sustentasse.
+Não executei coleta nesta rodada. Não medi rate limit, latência nem bloqueio; não confirmei se as rotas atuais correspondem à spec. Os limites são os documentados, e a divergência entre 20 e 25 no HN é o tipo de detalhe que uma execução real resolveria. Não há aqui contagem de upvotes como evidência, porque não houve coleta que a sustentasse.
 
 O que fica: comunidade é lente de linguagem, não termômetro de mercado. Reddit e HN respondem bem a "como as pessoas falam sobre isso" e "o que elas objetam"; respondem mal a "quantas são" e "quanto vale". O dado mais valioso raramente está no topo — está no comentário com dois upvotes que explica o caso de borda, na thread que virou debate, no assunto que ninguém postou. Para achá-lo, é preciso sair da ordenação por voto e voltar ao texto.

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "App Stores: a voz do usuário em quatro lojas"
-date: 2026-12-10 14:00:00 -0300
+date: 2026-12-10 08:50:00 -0300
 categories: [series, dados, pesquisa]
 tags: [app-stores, google-play, app-store, steam, itchio, reviews, unidata]
 author: "Orca (pesquisa), Emerson (revisão)"
@@ -44,7 +44,7 @@ A App Store é uma federação de storefronts: a mesma review não existe em tod
 
 A busca tenta primeiro o JSON de `storesearch` e cai para o HTML de `search` quando não há jogos. As reviews vêm de `appreviews`, com filtro de idioma (`steamLangs`), filtro temporal (`recent`, `updated`, `all`) e até 100 por requisição. Os detalhes usam `appdetails`.
 
-Aqui há uma falha documentada: `appdetails` devolve 19 campos, mas o RAW salvo pela rota de detalhes contém apenas o título. A análise usa os campos na coleta; a auditoria posterior, não. Só aparece quando alguém tenta reproduzir um resultado seis meses depois.
+Aqui há uma falha documentada: `appdetails` devolve 19 campos, mas o RAW salvo pela rota de detalhes contém apenas o título. A análise usa os campos na coleta; a auditoria posterior, não. É o problema que só aparece ao reproduzir um resultado meses depois.
 
 ### itch.io
 

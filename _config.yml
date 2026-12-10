@@ -20,7 +20,7 @@ header_pages:
   - sobre.md
   - contato.md
   - categorias.md
-  # - tags.md   # (quando você criar a página de tags)
+  - tags.md
 
 # -------------------------------------
 # 🎨 Tema e estilo
@@ -38,6 +38,7 @@ plugins:
   - jekyll-feed       # gera feed.xml (RSS/Atom)
   - jekyll-sitemap    # gera sitemap.xml
   - jekyll-seo-tag    # SEO, Open Graph, Twitter Cards
+  - jekyll-paginate   # usa paginate/paginate_path abaixo
 
 # -------------------------------------
 # 📢 Redes sociais (suportadas pelo tema minima)
@@ -50,12 +51,31 @@ minima:
     mastodon: https://mastodon.social/@emersonalmeida
 
 # -------------------------------------
+# 🚫 Arquivos que não devem virar página
+# -------------------------------------
+exclude:
+  - README.md
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
+  - Dockerfile.dev
+  - scripts/
+  - vendor/
+  - .bundle/
+
+# -------------------------------------
 # ⚡ Extras opcionais
 # -------------------------------------
 
 # Paginação (caso queira dividir lista de posts em páginas)
 paginate: 10
 paginate_path: "/page:num/"
+
+# Exibe o resumo dos posts na home (tema minima)
+show_excerpts: true
+
+# Fuso horário usado nas datas dos posts
+timezone: America/Sao_Paulo
 
 # Markdown config
 markdown: kramdown
@@ -64,6 +84,7 @@ kramdown:
   math_engine: mathjax # ativa fórmulas LaTeX
   syntax_highlighter: rouge
 
-# Google Analytics (quando você tiver o ID)
-google_analytics: "UA-XXXXXXX-X"
+# Google Analytics: o ID real (GA4) fica em _includes/google-analytics.html.
+# O include só é carregado em produção (JEKYLL_ENV=production).
+# google_analytics: "UA-XXXXXXX-X"  # placeholder antigo, não usar
 

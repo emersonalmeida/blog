@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Origem e Timeline do Design: 40.000 Anos de História Visual"
-date: 2026-12-03 00:00:00 +0000
+date: 2026-12-03 00:00:00 -0300
 categories: [historia-do-design]
 tags: [design, historia, timeline, criatividade, design-historico]
 author: "Orca (pesquisa), Emerson (revisão)"
@@ -10,15 +10,13 @@ image: ""
 permalink: /origem-e-timeline-do-design/
 ---
 
-# Origem e Timeline do Design: 40.000 Anos de História Visual
-
 Você já parou para pensar que, sempre que você abre um aplicativo, lê um livro ou observa um prédio, está tocando em 40.000 anos de história do design? O design não nasceu com o computador, nem com a Revolução Industrial, nem mesmo com a escrita. Ele nasceu com os primeiros humanos que pegaram um pedaço de carvão e desenharam um animal na parede de uma caverna.
 
 ---
 
 ## 1. As Origens Pré-históricas (c. 40.000 - 3.000 BCE)
 
-Antes de existirem palavras escritas, já existia design intencional. As pinturas rupestres de Lascaux (França) e Altamira (Espanha), datadas de aproximadamente 40.000 a 10.000 anos atrás, são as primeiras evidências de que os humanos usavam o design para se comunicar, registrar e se conectar com o espiritual.
+Antes de existirem palavras escritas, já existia design intencional. As pinturas rupestres mais antigas conhecidas têm cerca de 40.000 a 45.000 anos. Lascaux (França), com cerca de 17.000 anos, e Altamira (Espanha), entre 36.000 e 13.000 anos, são dois dos conjuntos mais conhecidos — e as primeiras evidências de que os humanos usavam o design para se comunicar, registrar e se conectar com o espiritual.
 
 Usando ocre e carvão, nossos ancestrais representavam animais, caças e rituais. Não era decoração por estética — era design com propósito: comunicação visual para sobrevivência e espiritualidade.
 
@@ -56,7 +54,7 @@ Durante a Idade Média, os manuscritos iluminados dos monastérios europeus inte
 
 A invenção da imprensa móvel por Johannes Gutenberg por volta de 1450 foi talvez o momento mais transformador da história do design. Pela primeira vez, texto e imagem podiam ser reproduzidos em escala, democratizando o acesso à informação visual.
 
-A Revolução Industrial (final do século XVIII) trouxe produção em massa, mas também gerou uma reação: o movimento Arts and Crafts, liderado por William Morris (c. 1854-1914), que valorizava o feito à mão e materiais honestos em resposta aos produtos factory-made.
+A Revolução Industrial (final do século XVIII) trouxe produção em massa, mas também gerou uma reação: o movimento Arts and Crafts, liderado por William Morris (1834–1896), que valorizava o feito à mão e materiais honestos em resposta aos produtos factory-made.
 
 **Fontes:** CFR Education; Britannica; Choire Design.
 
@@ -64,7 +62,7 @@ A Revolução Industrial (final do século XVIII) trouxe produção em massa, ma
 
 ## 5. O Século XX: Bauhaus e o Design Moderno (1919 - 2000)
 
-Em 1919, Walter Gropius fundou o Bauhaus em Weimar, Alemanha. A escola propôs uma ideia radical: a integração de arte, artesanato e tecnologia. O lema "forma segue função" nasceu ali, junto com o design funcionalista, a tipografia sem serifa e o mobiliário icônico como a Cadeira Wassily (1925).
+Em 1919, Walter Gropius fundou o Bauhaus em Weimar, Alemanha. A escola propôs uma ideia radical: a integração de arte, artesanato e tecnologia. O lema "forma segue função" — cunhado por Louis Sullivan em 1896 — virou princípio de escola, junto com o design funcionalista, a tipografia sem serifa e o mobiliário icônico como a Cadeira Wassily (1925).
 
 O Bauhaus fechou em 1933 sob pressão nazista, mas seus membros se dispersaram pelo mundo, levando os princípios do design moderno para todos os continentes.
 

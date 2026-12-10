@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Origem e Timeline do Design: Refinamento v3.0 — Do Genérico ao Ponto de Vista"
-date: 2026-12-03 12:00:00 +0000
+date: 2026-12-03 12:00:00 -0300
 categories: [historia-do-design, processo, refinamento]
 tags: [design, historia, timeline, processo-v3, refinamento, ponto-de-vista, metodologia-cientifica]
 author: "Orca (pesquisa), Emerson (revisão)"
@@ -9,8 +9,6 @@ description: "Segunda iteração do post sobre origem e timeline do design. Dest
 image: ""
 permalink: /origem-e-timeline-do-design-refinamento-v3/
 ---
-
-# Origem e Timeline do Design: Refinamento v3.0 — Do Genérico ao Ponto de Vista
 
 Este é o **segundo post** sobre o mesmo tema: origem e timeline do design. O primeiro post (v1.1) foi funcional, mas genérico — uma lista de fatos que qualquer um encontra na Wikipedia. Este post aplica o **processo v3.0**: tese definida antes da coleta, escopo restrito, ponto de vista do autor, e conexão com o trabalho atual.
 
@@ -38,7 +36,7 @@ Esta tese é o fio condutor. Tudo que não serve a ela, fica de fora.
 - 2.500 palavras de lista de fatos
 
 ### Depois (v3.0)
-- **3 períodos-chave**: Pré-história (pinturas rupestres), Revolução Industrial (imprensa), Século XXI (UX/digital)
+- **3 períodos-chave**: Pré-história (pinturas rupestres), Revolução Industrial (imprensa), Século XX–XXI (digital/UX)
 - **2 regiões**: Europa e Américas (onde os dados são mais consistentes)
 - **1 tese**: design como tecnologia de sobrevivência
 - **Menos dados, mais análise**

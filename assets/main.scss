@@ -5,40 +5,81 @@
 @import "minima";
 
 /* ===========================
-   🌐 Base e Tipografia
+   🌐 Base e tipografia
    =========================== */
+:root {
+  --bg: #fdfdfd;
+  --fg: #24292f;
+  --muted: #57606a;
+  --accent: #0077cc;
+  --accent-hover: #e67e22;
+  --border: #d8dee4;
+  --code-bg: #f4f4f4;
+  --pre-bg: #1e1e1e;
+  --pre-fg: #f8f8f2;
+}
+
 body {
-  font-family: "Roboto-Mono", "monospace", "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   line-height: 1.7;
-  background-color: #fdfdfd;
-  color: #333;
-  text-transform: lowercase;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5 {
-  font-weight: 600;
-  color: #222;
+  font-weight: 650;
+  color: #1f2328;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
 }
 
 p {
   margin-bottom: 1rem;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: #f6f8fa;
+  color: var(--muted);
+}
+
 /* ===========================
-   🔗 Links e Botões
+   🔗 Links e botões
    =========================== */
 a {
-  color: #0077cc;
+  color: var(--accent);
   text-decoration: none;
 }
 
 a:hover {
-  color: #e67e22;
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 button, .btn {
-  background: #0077cc;
+  background: var(--accent);
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 6px;
@@ -55,7 +96,7 @@ button:hover, .btn:hover {
    📝 Posts
    =========================== */
 .post-title {
-  font-size: 2rem;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
   margin-bottom: 0.5rem;
 }
 
@@ -64,13 +105,18 @@ button:hover, .btn:hover {
   line-height: 1.8;
 }
 
+.post-content h2 {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+}
+
 .post-meta {
-  color: #666;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
 /* ===========================
-   📋 Listas e Tabelas
+   📋 Listas e tabelas
    =========================== */
 ul, ol {
   padding-left: 1.5rem;
@@ -80,50 +126,89 @@ table {
   border-collapse: collapse;
   width: 100%;
   margin: 1.5rem 0;
+  font-size: 0.95rem;
 }
 
 table th, table td {
-  border: 1px solid #ddd;
+  border: 1px solid var(--border);
   padding: 0.5rem;
+  vertical-align: top;
 }
 
 table th {
-  background: #f0f0f0;
-  font-weight: bold;
+  background: #f0f3f6;
+  font-weight: 650;
 }
 
 /* ===========================
-   💻 Código e Blocos
+   💻 Código e blocos
    =========================== */
 code {
-  background: #f4f4f4;
+  background: var(--code-bg);
   padding: 2px 4px;
   border-radius: 4px;
-  font-size: 0.9rem;
+  font-size: 0.9em;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", monospace;
 }
 
 pre {
-  background: #1e1e1e;
-  color: #f8f8f2;
+  background: var(--pre-bg);
+  color: var(--pre-fg);
   padding: 1rem;
   border-radius: 8px;
   overflow-x: auto;
   font-size: 0.9rem;
 }
 
+pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
 /* ===========================
-   🌙 Dark Mode (via body.dark)
+   🌙 Dark mode
    =========================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --fg: #e6e6e6;
+    --muted: #a8b0b8;
+    --accent: #4da3ff;
+    --accent-hover: #f0a35e;
+    --border: #30363d;
+    --code-bg: #1f2428;
+    --pre-bg: #2d2d2d;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  h1, h2, h3, h4, h5 {
+    color: #f0f3f6;
+  }
+
+  blockquote {
+    background: #1b2026;
+  }
+
+  table th {
+    background: #1f2428;
+  }
+}
+
 body.dark {
-  background: #121212;
-  color: #eee;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 body.dark a {
-  color: #4da3ff;
+  color: var(--accent);
 }
 
 body.dark pre {
-  background: #2d2d2d;
+  background: var(--pre-bg);
 }
-

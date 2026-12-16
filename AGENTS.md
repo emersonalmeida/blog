@@ -39,7 +39,9 @@ git status -sb              # estado antes de commitar
 
 ## Posts a partir de conversas com IA
 
-Quando Emerson pedir para registrar uma conversa, siga `docs/conversas-para-posts.md`.
+Quando Emerson pedir para registrar uma conversa, pesquisa ou atividade com IA,
+ou encomendar pesquisa e artigo, siga `docs/conversas-para-posts.md`. O fluxo vale
+para qualquer ferramenta, incluindo ChatGPT, Codex, Grok, Claude e Gemini.
 Conversa é material de pesquisa, não fonte factual independente. Registre o que foi
 feito e verificado, separe resultados observados de propostas e cite fontes
 primárias para afirmações externas. Pode criar ou atualizar posts e fazer commit

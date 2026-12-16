@@ -104,6 +104,8 @@ O primeiro uso, em 16/12/2026, gerou o post `/ia-acelera-produto-inteiro/`. O ra
 
 No mesmo dia, o [experimento sobre a origem do design](docs/experimento-pesquisa-para-post-2026-12-16.md) testou a entrada alternativa: encomendar pesquisa e artigo a um subagente, com revisão pelo agente principal. O resultado está em `/origem-do-design-evidencias/`, acompanhado de um [dossiê de fontes e afirmações](docs/pesquisa-origem-design-2026-12-16.md). O teste verifica esse fluxo e não estabelece superioridade universal sobre reaproveitar chats.
 
+O [registro da sessão de 16/12/2026](docs/registro-sessao-2026-12-16.md) reúne o inventário editorial, o diagnóstico operacional, as entregas, as validações e as pendências para continuidade.
+
 ### Convenções de post
 
 - Nome do arquivo: `AAAA-MM-DD-slug.md`.

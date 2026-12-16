@@ -36,3 +36,11 @@ git status -sb              # estado antes de commitar
 - `README.md` — setup, publicação, validação e fluxo editorial.
 - Monorepo do lab: `md/processo-e-me/processo-pontapontas-design-historico.md`.
 - Pesquisas locais: `/home/ea/github/obsidian/pesquisa/` e `/home/ea/github/obsidian/projetos/unidata/`.
+
+## Posts a partir de conversas com IA
+
+Quando Emerson pedir para registrar uma conversa, siga `docs/conversas-para-posts.md`.
+Conversa é material de pesquisa, não fonte factual independente. Registre o que foi
+feito e verificado, separe resultados observados de propostas e cite fontes
+primárias para afirmações externas. Pode criar ou atualizar posts e fazer commit
+local após revisão e validação; `push` continua manual.

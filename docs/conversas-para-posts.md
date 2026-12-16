@@ -1,8 +1,36 @@
 # Conversas com IA → posts
 
-Este fluxo serve para ChatGPT, Codex, Orca IDE e outras ferramentas. O agente pode
-executá-lo quando Emerson pedir para registrar uma conversa ou atividade no blog.
+Este fluxo serve para ChatGPT, Codex, Grok, Claude, Gemini, Orca IDE e qualquer
+outra ferramenta de IA. O agente pode executá-lo quando Emerson pedir para
+registrar uma conversa, pesquisa ou atividade no blog, ou encomendar diretamente
+uma pesquisa e seu artigo.
 O post publica o aprendizado e as evidências, não uma transcrição bruta.
+
+Toda pesquisa disponibilizada pode alimentar o blog. Isso não exige um post por
+chat: assuntos relacionados podem atualizar um artigo; uma investigação extensa
+pode produzir uma série. Registre o destino do material para não perder pautas
+nem publicar o mesmo conteúdo várias vezes.
+
+## Duas entradas, o mesmo resultado verificável
+
+- **Chat existente:** extraia pergunta, fontes, ações, descobertas e limites.
+  Respostas anteriores são pistas a conferir. Aproveite a pesquisa já feita e
+  complete as lacunas, sem começar do zero nem transformar repetição em prova.
+- **Pesquisa encomendada:** formule a pergunta, selecione fontes pertinentes,
+  registre evidências e só então consolide a tese e o artigo. A hipótese inicial
+  pode mudar quando surgirem dados contrários.
+
+Nos dois casos, produza um artigo compreensível sem acesso ao chat. Para trabalhos
+extensos, guarde em `docs/` um dossiê com consultas realizadas, fontes lidas, matriz
+de afirmações e evidências, divergências e limites de acesso. Quantidade de links
+não substitui qualidade ou independência; duas páginas sobre o mesmo estudo não
+são dois experimentos. Em história, acervos, artefatos, datações e documentos são
+dados: não invente métricas de demanda ou popularidade para parecer quantitativo.
+
+Registre ao menos: pesquisa/conversa, ferramenta, data, pergunta, caminho do dossiê,
+post associado e estado (`pesquisa`, `rascunho`, `revisão` ou `publicado`). A existência
+de um commit não comprova revisão humana nem publicação no site. Este procedimento
+não importa automaticamente conversas de outras plataformas.
 
 ## Entrada
 
@@ -15,6 +43,10 @@ Anote, quando disponíveis: ferramenta e agente, período, pergunta inicial, aç
 arquivos ou commits relevantes, comandos e resultados de testes, fontes consultadas,
 decisões humanas e estado atual. Links para repositórios e documentação pública
 facilitam a conferência; caminhos locais servem apenas como referência de trabalho.
+
+Marque o nível de acesso de cada fonte: texto integral, resumo, trecho indexado ou
+acesso bloqueado. Não descreva como lido um artigo cujo acesso ficou restrito ao
+comunicado de imprensa. Separe fontes consultadas das apenas sugeridas.
 
 ## Produção
 
@@ -45,3 +77,11 @@ facilitam a conferência; caminhos locais servem apenas como referência de trab
 
 O corpo começa em texto ou `##`; o layout já cria o H1. Não use a data da conversa
 como data de publicação automaticamente: confirme a cronologia no texto.
+
+## Teste registrado
+
+O [experimento sobre a origem do design, de 16/12/2026](experimento-pesquisa-para-post-2026-12-16.md)
+registra uma pesquisa encomendada a um subagente, a revisão pelo agente principal
+e os limites da comparação com textos derivados de trabalho anterior. Use os
+critérios do teste para avaliar novos artigos; não trate uma única rodada como
+prova de que um dos caminhos é sempre melhor.

@@ -10,6 +10,8 @@ image: ""
 permalink: /origem-e-timeline-do-design/
 ---
 
+> **Nota editorial — 16/12/2026:** esta versão foi preservada como registro do processo. A identificação da origem do design com pinturas rupestres, o limite genérico de 40–45 mil anos e a apresentação de Gutenberg como início da reprodução impressa precisam de revisão. A [nova pesquisa documental]({{ '/origem-do-design-evidencias/' | relative_url }}) apresenta evidências, fontes diretas e limites para essas questões.
+
 Você já parou para pensar que, sempre que você abre um aplicativo, lê um livro ou observa um prédio, está tocando em 40.000 anos de história do design? O design não nasceu com o computador, nem com a Revolução Industrial, nem mesmo com a escrita. Ele nasceu com os primeiros humanos que pegaram um pedaço de carvão e desenharam um animal na parede de uma caverna.
 
 ---

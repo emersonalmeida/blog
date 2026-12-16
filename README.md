@@ -102,6 +102,8 @@ O procedimento para transformar uma conversa ou atividade com IA em post está e
 
 O primeiro uso, em 16/12/2026, gerou o post `/ia-acelera-produto-inteiro/`. O rascunho anterior, um método de 30 dias sem a comparação dos experimentos, está em [`docs/rascunho-ciclo-30-dias-com-ia.md`](docs/rascunho-ciclo-30-dias-com-ia.md).
 
+No mesmo dia, o [experimento sobre a origem do design](docs/experimento-pesquisa-para-post-2026-12-16.md) testou a entrada alternativa: encomendar pesquisa e artigo a um subagente, com revisão pelo agente principal. O resultado está em `/origem-do-design-evidencias/`, acompanhado de um [dossiê de fontes e afirmações](docs/pesquisa-origem-design-2026-12-16.md). O teste verifica esse fluxo e não estabelece superioridade universal sobre reaproveitar chats.
+
 ### Convenções de post
 
 - Nome do arquivo: `AAAA-MM-DD-slug.md`.

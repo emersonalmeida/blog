@@ -10,6 +10,8 @@ image: ""
 permalink: /origem-e-timeline-do-design-refinamento-v3/
 ---
 
+> **Nota editorial — 16/12/2026:** este texto registra uma tentativa anterior de método. A data de Lascaux e as afirmações sobre pinturas como instruções de caça, origem do UX e objetivo único da Bauhaus não foram demonstradas pelas fontes apresentadas. Uma tese forte não resolve essa falta de evidência. Leia a [nova pesquisa documental]({{ '/origem-do-design-evidencias/' | relative_url }}), que revisa essas interpretações e distingue fatos de analogias.
+
 Este é o **segundo post** sobre o mesmo tema: origem e timeline do design. O primeiro post (v1.1) foi funcional, mas genérico — uma lista de fatos que qualquer um encontra na Wikipedia. Este post aplica o **processo v3.0**: tese definida antes da coleta, escopo restrito, ponto de vista do autor, e conexão com o trabalho atual.
 
 ---

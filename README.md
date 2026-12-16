@@ -21,7 +21,7 @@ Blog pessoal de **Emerson Almeida** sobre design, tecnologia, dados e IA.
 | `sobre.md`, `contato.md` | Páginas fixas |
 | `categorias.md`, `tags.md` | Índices gerados a partir do front matter dos posts |
 | `404.md` | Página de erro do GitHub Pages |
-| `scripts/` | Atalhos de build/validação local |
+| `scripts/` | Atalhos de build, validação e commit local de um post |
 | `docs/` | Notas internas de pesquisa e processo (não publicadas) |
 
 ## Rodar localmente
@@ -61,6 +61,8 @@ O resultado fica em `_site/` (não versionado). Em produção, o GitHub Pages ro
 4. **O push é feito pelo proprietário do repositório.** O GitHub Pages publica a partir da branch `main`.
 5. Confira o site e o `feed.xml` depois do build do Pages.
 
+Para um post isolado, `./scripts/commit-post.sh _posts/AAAA-MM-DD-slug.md` valida o build e cria um commit local só com esse arquivo. O push continua manual.
+
 > Política do lab: agentes não fazem `git push` nem `gh pr` sem confirmação explícita do Emerson na sessão.
 
 ## Validar
@@ -93,6 +95,12 @@ O blog usa o processo ponta a ponta documentado no monorepo do lab. Em resumo:
 6. **Produção** — escrever com voz própria, exemplos e conexão com o trabalho atual.
 7. **Referências** — toda afirmação factual relevante tem fonte.
 8. **Publicação** — revisão humana, commit, build e verificação no site.
+
+### Posts a partir de conversas com IA
+
+O procedimento para transformar uma conversa ou atividade com IA em post está em [`docs/conversas-para-posts.md`](docs/conversas-para-posts.md). A conversa entra como material de pesquisa. O texto público precisa de tese, escopo, fontes e limite declarado. Agentes seguem o mesmo arquivo, indicado no `AGENTS.md`.
+
+O primeiro uso, em 16/12/2026, gerou o post `/ia-acelera-produto-inteiro/`. O rascunho anterior, um método de 30 dias sem a comparação dos experimentos, está em [`docs/rascunho-ciclo-30-dias-com-ia.md`](docs/rascunho-ciclo-30-dias-com-ia.md).
 
 ### Convenções de post
 

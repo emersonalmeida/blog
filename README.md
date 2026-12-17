@@ -17,7 +17,7 @@ Blog pessoal de **Emerson Almeida** sobre design, tecnologia, dados e IA.
 | `_includes/google-analytics.html` | GA4, carregado apenas em produção |
 | `assets/main.scss` | Customizações sobre o Minima; compila para `/assets/main.css` |
 | `assets/img/` | Favicons e imagens do site |
-| `index.md` | Home (`layout: home`) |
+| `index.html` | Home paginada (`layout: home`, até 20 posts por página) |
 | `sobre.md`, `contato.md` | Páginas fixas |
 | `categorias.md`, `tags.md` | Índices gerados a partir do front matter dos posts |
 | `404.md` | Página de erro do GitHub Pages |
@@ -43,7 +43,7 @@ Abra <http://127.0.0.1:4000/blog/>. O `baseurl: /blog` é aplicado também no pr
 ./scripts/serve.sh
 ```
 
-O script usa a imagem `jekyll/jekyll:4` e monta o diretório atual em `/srv/jekyll`. Requer Docker.
+O script usa a imagem local `ea/blog-dev` (construída com `Dockerfile.dev`) e monta o diretório atual em `/srv/jekyll`. Requer Docker.
 
 ### Build de produção
 
@@ -71,7 +71,7 @@ Para um post isolado, `./scripts/commit-post.sh _posts/AAAA-MM-DD-slug.md` valid
 ./scripts/check.sh
 ```
 
-O script roda o build em Docker e verifica os arquivos gerados (`index.html`, `feed.xml`, `sitemap.xml`, `404.html`) e links internos óbvios. Se você usa Bundler, rode `bundle exec jekyll build` e inspecione `_site/`.
+O script roda o build em Docker, exige as páginas de categorias/tags e verifica links e imagens locais com `scripts/check-links.rb` (Nokogiri da imagem). Não acessa a rede nem valida fragmentos ou destinos fora do `baseurl`. Se você usa Bundler, rode `bundle exec jekyll build` e inspecione `_site/`.
 
 Checklist manual mínimo:
 
@@ -141,7 +141,7 @@ Os bastidores da pesquisa estão em [`docs/pesquisa-local-fontes.md`](docs/pesqu
 - O build oficial é o do GitHub Pages; a versão local pode variar se o `Gemfile.lock` não estiver commitado.
 - Não há CI próprio: a validação é local e manual.
 - O tema Minima fornece `header.html` e `footer.html`; este repositório só sobrescreve o `default.html`.
-- A paginação (`jekyll-paginate`) está configurada, mas só aparece quando houver mais de 10 posts.
+- A paginação (`jekyll-paginate`) aparece quando houver mais de 20 posts.
 - O GA4 não roda em preview local (`JEKYLL_ENV` diferente de `production`).
 
 ## Segurança

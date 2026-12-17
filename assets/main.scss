@@ -198,6 +198,12 @@ pre code {
   table th {
     background: #1f2428;
   }
+
+  table { color: var(--fg); }
+  table tr:nth-child(even) { background: #1b2026; }
+  .site-title, .site-title:visited, .site-nav .page-link { color: var(--fg); }
+  .site-nav { background-color: var(--bg); }
+  .site-nav .menu-icon > svg { fill: var(--fg); }
 }
 
 body.dark {

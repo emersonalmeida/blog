@@ -41,6 +41,8 @@ check_file 404.html
 check_file robots.txt
 check_file assets/main.css
 check_file assets/img/favicon.svg
+check_file categorias/index.html
+check_file tags/index.html
 
 if grep -q '{% for' _site/categorias/index.html 2>/dev/null; then
   echo "FAIL /categorias/ ainda renderiza Liquid cru" >&2
@@ -61,12 +63,16 @@ for f in _site/*/index.html; do
   case "$f" in
     _site/assets/*) continue ;;
   esac
-  n=$(grep -o '<h1' "$f" | wc -l | tr -d ' ')
+  n=$( (grep -o '<h1' "$f" || true) | wc -l | tr -d ' ')
   if [ "$n" -gt 1 ]; then
     echo "FAIL $f tem $n <h1>" >&2
     fail=1
   fi
 done
+
+# Resolve links e imagens locais sem fazer requisições externas.
+docker run --rm --volume "$PWD":/srv/jekyll "$IMAGE" \
+  ruby scripts/check-links.rb || fail=1
 
 if [ "$fail" -ne 0 ]; then
   echo "Validação falhou." >&2

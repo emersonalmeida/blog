@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<div class="home">
+  {{ content }}
+  <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
+  <ul class="post-list">
+    {% assign posts = paginator.posts | default: site.posts %}
+    {% for post in posts %}
+    <li>
+      <span class="post-meta">{{ post.date | date: "%d/%m/%Y" }}</span>
+      <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+      {% if site.show_excerpts %}{{ post.excerpt }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if paginator.total_pages > 1 %}
+  <nav class="pagination" aria-label="Paginação dos posts">
+    {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}" rel="prev">Anterior</a>{% endif %}
+    <span>Página {{ paginator.page }} de {{ paginator.total_pages }}</span>
+    {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}" rel="next">Próxima</a>{% endif %}
+  </nav>
+  {% endif %}
+  <p><a href="{{ '/feed.xml' | relative_url }}">Assinar via RSS</a></p>
+</div>

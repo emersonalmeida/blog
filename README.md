@@ -100,11 +100,11 @@ O blog usa o processo ponta a ponta documentado no monorepo do lab. Em resumo:
 
 O procedimento para transformar uma conversa ou atividade com IA em post está em [`docs/conversas-para-posts.md`](docs/conversas-para-posts.md). A conversa entra como material de pesquisa. O texto público precisa de tese, escopo, fontes e limite declarado. Agentes seguem o mesmo arquivo, indicado no `AGENTS.md`.
 
-O primeiro uso, em 16/12/2026, gerou o post `/ia-acelera-produto-inteiro/`. O rascunho anterior, um método de 30 dias sem a comparação dos experimentos, está em [`docs/rascunho-ciclo-30-dias-com-ia.md`](docs/rascunho-ciclo-30-dias-com-ia.md).
+O primeiro uso, em 16/12/2026, gerou o post `/ia-acelera-produto-inteiro/`. O rascunho anterior, um método de 30 dias sem a comparação dos experimentos, está em [`docs/rascunho-ciclo-30-dias-com-ia.md`](../obsidian/temas/ia-agentes/ia-agentes-referencia-rascunho-interno-ciclo-de-30-dias-com-ia.md).
 
-No mesmo dia, o [experimento sobre a origem do design](docs/experimento-pesquisa-para-post-2026-12-16.md) testou a entrada alternativa: encomendar pesquisa e artigo a um subagente, com revisão pelo agente principal. O resultado está em `/origem-do-design-evidencias/`, acompanhado de um [dossiê de fontes e afirmações](docs/pesquisa-origem-design-2026-12-16.md). O teste verifica esse fluxo e não estabelece superioridade universal sobre reaproveitar chats.
+No mesmo dia, o [experimento sobre a origem do design](../obsidian/projetos/blog/blog-pesquisa-experimento-pesquisa-com-ia-que-vira-post.md) testou a entrada alternativa: encomendar pesquisa e artigo a um subagente, com revisão pelo agente principal. O resultado está em `/origem-do-design-evidencias/`, acompanhado de um [dossiê de fontes e afirmações](../obsidian/projetos/blog/blog-pesquisa-documental-a-origem-do-design.md). O teste verifica esse fluxo e não estabelece superioridade universal sobre reaproveitar chats.
 
-O [registro da sessão de 16/12/2026](docs/registro-sessao-2026-12-16.md) reúne o inventário editorial, o diagnóstico operacional, as entregas, as validações e as pendências para continuidade.
+O [registro da sessão de 16/12/2026](../obsidian/registros/2026/blog-registro-2026-12-16-da-sessao-pesquisa-com-ia-e-conteudo-do-blog.md) reúne o inventário editorial, o diagnóstico operacional, as entregas, as validações e as pendências para continuidade.
 
 ### Convenções de post
 
@@ -134,7 +134,7 @@ Série sobre o que cada fonte de dados permite afirmar — e o que ela esconde. 
 | `/academico/` | O que o metadado cobre e o texto completo esconde? |
 | `/conhecimento/` | Quando a enciclopédia é contexto e quando vira muleta? |
 
-Os bastidores da pesquisa estão em [`docs/pesquisa-local-fontes.md`](docs/pesquisa-local-fontes.md).
+Os bastidores da pesquisa estão em [`docs/pesquisa-local-fontes.md`](../obsidian/temas/pesquisa-fontes/pesquisa-fontes-pesquisa-local-que-originou-a-serie-anatomia-das-fontes.md).
 
 ## Limitações conhecidas
 

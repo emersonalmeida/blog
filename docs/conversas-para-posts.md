@@ -80,7 +80,7 @@ como data de publicação automaticamente: confirme a cronologia no texto.
 
 ## Teste registrado
 
-O [experimento sobre a origem do design, de 16/12/2026](experimento-pesquisa-para-post-2026-12-16.md)
+O [experimento sobre a origem do design, de 16/12/2026](../../obsidian/projetos/blog/blog-pesquisa-experimento-pesquisa-com-ia-que-vira-post.md)
 registra uma pesquisa encomendada a um subagente, a revisão pelo agente principal
 e os limites da comparação com textos derivados de trabalho anterior. Use os
 critérios do teste para avaliar novos artigos; não trate uma única rodada como
